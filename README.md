@@ -4,6 +4,8 @@
 
 [![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5)](https://github.com/hacs/default) ![Version](https://img.shields.io/github/v/release/Cangos655/itrend-player-homeassistant?label=version&color=blue) ![Home Assistant 2026.2+](https://img.shields.io/badge/Home%20Assistant-2026.2%2B-18bcf2)
 
+[![Open your Home Assistant instance and open this repository in the Marketplace / Repository im Marketplace deiner Home-Assistant-Instanz öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Cangos655&repository=itrend-player-homeassistant&category=integration)
+
 ![Home Assistant device card of iTrend Player next to the TV app / Home-Assistant-Gerätekarte von iTrend Player neben der TV-App](docs/images/ha-hero.webp)
 
 **iTrend Player: IPTV player for Fire TV & Android TV / IPTV-Player für Fire TV & Android TV** – [player.itrend24.de](https://player.itrend24.de)
@@ -130,6 +132,30 @@ cards:
 ![Dashboard with media player card and "Now playing" card](docs/images/ha-dashboard-card.webp)
 
 The "Controls" card on the device page (e.g. "iTrend Player (Living room TV)") shows only the state, such as "Playing"; title and cover are in the dashboard example above (series, season and episode are also in the attributes).
+
+### Automation example
+
+Dim the living room lights when playback starts after sunset (check the entity IDs of your TV and lights):
+
+```yaml
+alias: Dim lights when the TV starts playing
+triggers:
+  - trigger: state
+    entity_id: media_player.itrend_player_living_room_tv
+    to: playing
+conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.living_room
+    data:
+      brightness_pct: 20
+```
+
+For more detail, use the event `itrend_player_event` (for example `type: playback_stopped` to turn the lights back up).
 
 ### Privacy and security
 
@@ -289,6 +315,30 @@ cards:
 ![Dashboard mit Media-Player-Karte und Karte „Läuft gerade“](docs/images/ha-dashboard-card.webp)
 
 Die Karte „Steuerung“ auf der Geräteseite (z. B. „iTrend Player (Wohnzimmer-TV)“) zeigt bei „Wiedergabe“ nur den Zustand; Titel und Cover stehen im Dashboard-Beispiel oben (Serie, Staffel und Folge zusätzlich in den Attributen).
+
+### Automationsbeispiel
+
+Licht im Wohnzimmer dimmen, wenn nach Sonnenuntergang die Wiedergabe startet (Entitäts-IDs von Fernseher und Lampen prüfen):
+
+```yaml
+alias: Licht dimmen, wenn der Fernseher abspielt
+triggers:
+  - trigger: state
+    entity_id: media_player.itrend_player_wohnzimmer_tv
+    to: playing
+conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.wohnzimmer
+    data:
+      brightness_pct: 20
+```
+
+Feiner geht es mit dem Ereignis `itrend_player_event` (zum Beispiel `type: playback_stopped`, um das Licht wieder hochzudrehen).
 
 ### Datenschutz und Sicherheit
 
